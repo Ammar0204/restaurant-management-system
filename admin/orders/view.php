@@ -66,6 +66,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pdo->prepare('UPDATE payments SET paid_at = NULL WHERE id = :pid')
                         ->execute([':pid' => (int) $order['payment_id']]);
                 }
+            } else {
+                $insPay = $pdo->prepare(
+                    'INSERT INTO payments (order_id, payment_method, payment_status, amount, paid_at)
+                     VALUES (:oid, :method, :pstatus, :amount, :paid_at)'
+                );
+                $insPay->execute([
+                    ':oid'     => $orderId,
+                    ':method'  => 'cash_on_delivery',
+                    ':pstatus' => $newPayStatus,
+                    ':amount'  => (float) $order['total_amount'],
+                    ':paid_at' => $paidAt,
+                ]);
             }
 
             $pdo->commit();

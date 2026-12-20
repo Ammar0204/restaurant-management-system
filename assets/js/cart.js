@@ -105,6 +105,7 @@
             const deliveryEl = document.getElementById('cartDeliveryFee');
             const totalEl = document.getElementById('cartGrandTotal');
             const countEl = document.getElementById('cartItemsCount');
+            const noticeEl = document.getElementById('cartDeliveryNotice');
 
             if (subtotalEl) subtotalEl.textContent = formatLkr(cart.subtotal);
             if (deliveryEl) {
@@ -114,6 +115,18 @@
             }
             if (totalEl) totalEl.textContent = formatLkr(cart.total);
             if (countEl) countEl.textContent = String(cart.item_count);
+
+            if (noticeEl) {
+                const threshold = Number(noticeEl.getAttribute('data-threshold') || 5000);
+                if (cart.free_delivery) {
+                    noticeEl.className = 'alert alert-success';
+                    noticeEl.innerHTML = '<i class="fa-solid fa-truck-fast"></i><span>You unlocked <strong>FREE Delivery</strong> on this order!</span>';
+                } else {
+                    const rem = Math.max(0, threshold - Number(cart.subtotal || 0));
+                    noticeEl.className = 'alert alert-info';
+                    noticeEl.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>Add <strong>${formatLkr(rem)}</strong> more for FREE Colombo delivery!</span>`;
+                }
+            }
 
             if (!cart.items || cart.items.length === 0) {
                 window.location.reload();

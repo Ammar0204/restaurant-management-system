@@ -100,13 +100,13 @@ require __DIR__ . '/includes/header.php';
                     <h2 style="font-size:1.35rem; margin-bottom:16px;">Order Summary</h2>
 
                     <?php if ($cart['free_delivery']): ?>
-                        <div class="alert alert-success" style="font-size:0.85rem; padding:10px 14px;">
+                        <div id="cartDeliveryNotice" class="alert alert-success" style="font-size:0.85rem; padding:10px 14px;" data-threshold="<?= e(FREE_DELIVERY_THRESHOLD_LKR) ?>">
                             <i class="fa-solid fa-truck-fast"></i>
                             <span>You unlocked <strong>FREE Delivery</strong> on this order!</span>
                         </div>
                     <?php else: ?>
                         <?php $remaining = max(0, FREE_DELIVERY_THRESHOLD_LKR - $cart['subtotal']); ?>
-                        <div class="alert alert-info" style="font-size:0.85rem; padding:10px 14px;">
+                        <div id="cartDeliveryNotice" class="alert alert-info" style="font-size:0.85rem; padding:10px 14px;" data-threshold="<?= e(FREE_DELIVERY_THRESHOLD_LKR) ?>">
                             <i class="fa-solid fa-circle-info"></i>
                             <span>Add <strong><?= e(format_lkr($remaining)) ?></strong> more for FREE Colombo delivery!</span>
                         </div>
