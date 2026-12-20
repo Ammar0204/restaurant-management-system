@@ -1,0 +1,19 @@
+# =========================================================
+# Spice Garden - Root Apache Security Rules
+# =========================================================
+
+# Disable directory browsing across the project
+Options -Indexes
+
+# Prevent direct web access to sensitive files
+<FilesMatch "^(\.env|\.gitignore|\.htaccess|composer\.(json|lock)|database\.sql)$">
+    Require all denied
+</FilesMatch>
+
+# Basic HTTP security headers (when mod_headers is enabled in XAMPP)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+

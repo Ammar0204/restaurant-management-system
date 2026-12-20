@@ -1,0 +1,3 @@
+# Deny direct web access to PHP include files
+Require all denied
+

@@ -1,0 +1,35 @@
+# =========================================================
+# Spice Garden - Git Ignore Rules
+# Never commit credentials, private configs, or user uploads
+# =========================================================
+
+# Local secret configuration
+.env
+.env.local
+config/config.local.php
+
+# One-time setup scripts (if user creates local copies)
+admin/setup-admin.local.php
+
+# Uploaded food images from local testing (keep .htaccess & .gitkeep)
+uploads/food/*
+!uploads/food/.htaccess
+!uploads/food/.gitkeep
+
+# PHP sessions, logs, and temp files
+*.log
+logs/
+tmp/
+sessions/
+sess_*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

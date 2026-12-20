@@ -1,0 +1,141 @@
+/* ============================================================================
+   SPICE GARDEN — RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+    .hero-grid,
+    .about-split,
+    .details-grid,
+    .two-col-layout,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .food-grid,
+    .offers-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-floating-card {
+        left: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 54px 0;
+    }
+
+    .hide-mobile {
+        display: none !important;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 108px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 16px 24px 24px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.25s ease;
+    }
+
+    .nav-links.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid var(--cream);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px 0;
+    }
+
+    .mobile-only {
+        display: block;
+    }
+
+    .cart-label {
+        display: none;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .food-grid,
+    .offers-grid,
+    .testimonial-grid,
+    .kpi-grid-3,
+    .filter-bar,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-checklist {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        grid-template-columns: 68px 1fr;
+        gap: 12px;
+    }
+
+    .cart-thumb {
+        width: 68px;
+        height: 58px;
+    }
+
+    .tracker-steps {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 20px;
+    }
+
+    .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+}
+
